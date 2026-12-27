@@ -28,7 +28,7 @@ application            ← Spring Boot entry point, wires all modules
 ## Key Patterns
 
 - **UseCase suffix**: Classes ending in `UseCase` are auto-registered as Spring beans
-- **Validation**: `Validator<T>` with composable `ValidationRule<T>` rules
+- **Validation**: `Validator<T>` with composable `ValidationRule<T>` rules, returning `Outcome<T>` (sealed interface: `Success` / `Failure`). See `outcome.md`
 - **Domain events**: `DomainEvent` / `DomainEventPublisher` interfaces
 - **Pagination**: `PaginatedResult<T>` and `PaginationMetadata` records
 - **Error responses**: RFC 7807 `ProblemDetail` via `GlobalExceptionHandler`
