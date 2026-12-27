@@ -13,14 +13,14 @@
     <artifactId>{{APP_NAME}}-ui</artifactId>
     <packaging>pom</packaging>
     <name>{{APP_NAME_PASCAL}} UI</name>
-    <description>Angular frontend module built via Maven lifecycle</description>
+    <description>{{UI_NAME}} frontend module built via Maven lifecycle</description>
 
     <profiles>
         <profile>
             <id>frontend</id>
             <activation>
                 <file>
-                    <exists>${project.basedir}/src/angular/package.json</exists>
+                    <exists>${project.basedir}/src/{{UI_DIR}}/package.json</exists>
                 </file>
             </activation>
             <build>
@@ -30,7 +30,7 @@
                         <artifactId>frontend-maven-plugin</artifactId>
                         <version>1.15.1</version>
                         <configuration>
-                            <workingDirectory>${project.basedir}/src/angular</workingDirectory>
+                            <workingDirectory>${project.basedir}/src/{{UI_DIR}}</workingDirectory>
                         </configuration>
                         <executions>
                             <execution>
@@ -70,7 +70,7 @@
                                     <goal>npm</goal>
                                 </goals>
                                 <configuration>
-                                    <arguments>test -- --watch=false</arguments>
+                                    <arguments>{{UI_TEST_ARGS}}</arguments>
                                 </configuration>
                             </execution>
                         </executions>

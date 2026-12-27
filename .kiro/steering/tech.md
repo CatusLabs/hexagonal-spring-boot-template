@@ -29,9 +29,9 @@ inclusion: auto
 
 ## Frontend
 
-- **Angular 18+** with Tailwind CSS 4
+- **{{UI_NAME}}** with Tailwind CSS 4
 - Built via `frontend-maven-plugin`
-- Source: `{{APP_NAME}}-ui/src/angular/`
+- Source: `{{APP_NAME}}-ui/src/{{UI_DIR}}/`
 
 ## Testing
 

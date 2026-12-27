@@ -9,7 +9,7 @@ A self-hosted application built with hexagonal architecture.
 ## Interfaces
 
 - **REST API** — Spring Boot backend with OpenAPI-generated endpoints
-- **Web UI** — Angular frontend with Tailwind CSS, served as static resources
+- **Web UI** — {{UI_NAME}} frontend with Tailwind CSS, served as static resources
 
 ## Current State
 

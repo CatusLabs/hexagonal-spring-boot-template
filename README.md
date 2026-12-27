@@ -9,7 +9,7 @@ A template repository for bootstrapping hexagonal architecture (ports & adapters
 - **PostgreSQL 16** with Flyway migrations
 - **Spring AI 2.0** (Ollama local, OpenAI/Anthropic cloud)
 - **OpenAPI 3.1** code generation with Springdoc
-- **Angular 18+** frontend (Tailwind CSS 4, built via frontend-maven-plugin)
+- **{{UI_NAME}}** frontend (Tailwind CSS 4, built via frontend-maven-plugin)
 - **Lombok** for boilerplate reduction
 - **JUnit 5 + AssertJ + Mockito + Instancio + Testcontainers**
 - **ArchUnit** for architecture enforcement
@@ -26,15 +26,24 @@ gh repo create my-org/my-app --template CatusLabs/hexagonal-spring-boot-template
 cd my-app
 ```
 
-### 2. Customize placeholders
-
-Run the init script to replace all template placeholders:
-
+### 2. Initialize the project
+Run the init script. With no arguments it walks you through the choices:
 ```bash
-./init-project.sh my-app com.myorg.myapp myorg
+./init-project.sh
 ```
+Or pass everything on the command line:
+```bash
+./init-project.sh my-app com.myorg.myapp myorg --features api,db,ai --ui react
+```
+Options:
+- `--features LIST`: optional modules to keep, from `api`, `db`, `ai`, `filestore`, `worker` (also `all` or `none`). Default: `api,db`.
+- `--ai` / `--no-ai`: add or drop the AI module.
+- `--ui none|angular|react`: frontend framework. Default: `none`.
+- `-y`: skip the confirmation prompt.
 
-This replaces:
+`common-domain`, `common-adapter`, domain, usecase and application are always included. Unselected modules are removed together with their Maven wiring, config, ArchUnit rules and docs. Without `db`, the PostgreSQL, JPA, Flyway, Testcontainers and `docker-compose.yml` setup is removed as well.
+
+The script also replaces these placeholders:
 - `{{APP_NAME}}` → your app name (e.g., `my-app`)
 - `{{APP_NAME_PASCAL}}` → PascalCase (e.g., `MyApp`)
 - `{{GROUP_ID}}` → Maven groupId (e.g., `com.myorg.myapp`)
@@ -42,6 +51,7 @@ This replaces:
 - `{{BASE_PACKAGE}}` → package name (e.g., `com.myorg.myapp`)
 - `{{ORG_NAME}}` → GitHub org (e.g., `myorg`)
 
+It then replaces this README with one that describes the generated project.
 ### 3. Build
 
 ```bash
@@ -61,7 +71,7 @@ docker compose up postgres -d
 application               ← Spring Boot entry point, wires all modules
 ├── {{app}}-api           ← REST adapter (controllers, OpenAPI codegen)
 ├── {{app}}-db            ← Persistence adapter (JPA, Flyway)
-├── {{app}}-ui            ← Web UI adapter (Angular frontend)
+├── {{app}}-ui            ← Web UI adapter ({{UI_NAME}} frontend)
 ├── {{app}}-filestore     ← File storage adapter (local FS / S3)
 ├── {{app}}-worker        ← Async pipeline orchestration
 ├── {{app}}-ai            ← Spring AI adapter (embeddings, RAG)
@@ -89,7 +99,7 @@ application               ← Spring Boot entry point, wires all modules
 | `{{app}}-usecase` | Use case implementations | Jakarta Transaction only |
 | `{{app}}-api` | REST controllers, OpenAPI spec | Spring Web |
 | `{{app}}-db` | JPA entities, repositories, migrations | Spring Data JPA |
-| `{{app}}-ui` | Angular frontend | None (Maven plugin) |
+| `{{app}}-ui` | {{UI_NAME}} frontend | None (Maven plugin) |
 | `{{app}}-filestore` | File storage | Spring Boot |
 | `{{app}}-ai` | LLM classification, embeddings | Spring AI |
 | `{{app}}-worker` | Async pipeline | Spring Boot |

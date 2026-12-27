@@ -12,7 +12,7 @@ Hexagonal (Ports & Adapters) architecture. Domain and use case modules have zero
 application            ← Spring Boot entry point, wires all modules
 ├── {{APP_NAME}}-api       ← REST adapter (controllers, OpenAPI codegen)
 ├── {{APP_NAME}}-db        ← Persistence adapter (JPA repositories, Flyway)
-├── {{APP_NAME}}-ui        ← Web UI adapter (Angular frontend)
+├── {{APP_NAME}}-ui        ← Web UI adapter ({{UI_NAME}} frontend)
 ├── {{APP_NAME}}-filestore ← File storage adapter (local FS / S3)
 ├── {{APP_NAME}}-ai        ← Spring AI adapter
 ├── {{APP_NAME}}-worker    ← Async pipeline orchestration
